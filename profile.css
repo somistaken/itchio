@@ -25,6 +25,10 @@
   }
 }
 
+/* ==========================================================================
+   1. Base Surface & Resets
+   ========================================================================== */
+
 html,
 body,
 .main,
@@ -45,4 +49,101 @@ body,
 
 .user_page a {
   color: var(--ink) !important;
+}
+
+/* Hide default account H1 ("Autumn") while keeping bio masthead H1 */
+h1 {
+  display: none !important;
+}
+
+/* ==========================================================================
+   2. Newspaper Masthead & Sub-Bar
+   ========================================================================== */
+
+:has(>ul) > h1 {
+  display: block !important;
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.1rem, 5vw, 4rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  text-align: center !important;
+  margin: 0 !important;
+  padding: 1.1rem 0.5rem !important;
+  border-top: 1px solid var(--rule-strong) !important;
+  border-bottom: 1px solid var(--rule-strong) !important;
+  position: relative;
+}
+
+:has(>ul) > h1::before,
+:has(>ul) > h1::after,
+:has(>ul) > ul::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--rule-hairline);
+}
+
+:has(>ul) > h1::before {
+  top: 3px;
+}
+
+:has(>ul) > h1::after,
+:has(>ul) > ul::after {
+  bottom: 3px;
+}
+
+:has(>ul) > ul {
+  list-style: none !important;
+  margin: 0 0 2rem 0 !important;
+  padding: 0.65rem 0 !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--rule-strong) !important;
+  position: relative;
+}
+
+:has(>ul) > ul > li:first-child {
+  margin-right: auto !important;
+  font-family: var(--font-display) !important;
+  font-size: 0.85rem !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  padding: 0.25rem 0 !important;
+}
+
+:has(>ul) > ul > li:not(:first-child) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:has(>ul) > ul a {
+  display: inline-block !important;
+  font-family: var(--font-display) !important;
+  font-size: 0.72rem !important;
+  line-height: 1 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  border: 1px solid var(--rule-strong) !important;
+  padding: 0.45rem 0.75rem !important;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+:has(>ul) > ul a:hover {
+  background-color: var(--ink) !important;
+  color: var(--bg) !important;
+  border-color: var(--ink) !important;
+}
+
+@media (max-width: 600px) {
+  :has(>ul) > ul > li:first-child {
+    width: 100%;
+    margin-bottom: 0.35rem !important;
+  }
 }
