@@ -1,149 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;600&display=swap');
-
-:root {
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'Lora', Georgia, serif;
-
-  /* Default: Obsidian Nocturnal Theme */
-  --bg: #12110F;
-  --bg-surface: #181613;
-  --ink: #EFECE6;
-  --ink-muted: #A9A398;
-  --rule-strong: #8E887D;
-  --rule-hairline: #33302B;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    /* Light Mode: Sober Archival Broadsheet */
-    --bg: #F3EFE6;
-    --bg-surface: #EAE3D5;
-    --ink: #151412;
-    --ink-muted: #4D4941;
-    --rule-strong: #2B2925;
-    --rule-hairline: #C7BFB0;
-  }
-}
-
-/* ==========================================================================
-   1. Base Surface & Resets
-   ========================================================================== */
-
-html,
-body,
-.main,
-.user_page {
-  background-color: var(--bg) !important;
-  color: var(--ink) !important;
-  font-family: var(--font-body) !important;
-  -webkit-font-smoothing: antialiased;
-}
-
-.user_page *,
-.user_page *::before,
-.user_page *::after {
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  box-sizing: border-box;
-}
-
-.user_page a {
-  color: var(--ink) !important;
-}
-
-/* Hide default account H1 ("Autumn") while keeping bio masthead H1 */
-h1 {
-  display: none !important;
-}
-
-/* ==========================================================================
-   2. Newspaper Masthead & Sub-Bar
-   ========================================================================== */
-
-:has(>ul) > h1 {
-  display: block !important;
-  font-family: var(--font-display) !important;
-  font-weight: 400 !important;
-  font-size: clamp(2.1rem, 5vw, 4rem) !important;
-  line-height: 1.08 !important;
-  letter-spacing: 0.06em !important;
-  text-transform: uppercase !important;
-  text-align: center !important;
-  margin: 0 !important;
-  padding: 1.1rem 0.5rem !important;
-  border-top: 1px solid var(--rule-strong) !important;
-  border-bottom: 1px solid var(--rule-strong) !important;
-  position: relative;
-}
-
-:has(>ul) > h1::before,
-:has(>ul) > h1::after,
-:has(>ul) > ul::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background-color: var(--rule-hairline);
-}
-
-:has(>ul) > h1::before {
-  top: 3px;
-}
-
-:has(>ul) > h1::after,
-:has(>ul) > ul::after {
-  bottom: 3px;
-}
-
-:has(>ul) > ul {
-  list-style: none !important;
-  margin: 0 0 2rem 0 !important;
-  padding: 0.65rem 0 !important;
-  display: flex !important;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  border-bottom: 1px solid var(--rule-strong) !important;
-  position: relative;
-}
-
-:has(>ul) > ul > li:first-child {
-  margin-right: auto !important;
-  font-family: var(--font-display) !important;
-  font-size: 0.85rem !important;
-  letter-spacing: 0.09em !important;
-  text-transform: uppercase !important;
-  padding: 0.25rem 0 !important;
-}
-
-:has(>ul) > ul > li:not(:first-child) {
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-:has(>ul) > ul a {
-  display: inline-block !important;
-  font-family: var(--font-display) !important;
-  font-size: 0.72rem !important;
-  line-height: 1 !important;
-  letter-spacing: 0.1em !important;
-  text-transform: uppercase !important;
-  text-decoration: none !important;
-  border: 1px solid var(--rule-strong) !important;
-  padding: 0.45rem 0.75rem !important;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-:has(>ul) > ul a:hover {
-  background-color: var(--ink) !important;
-  color: var(--bg) !important;
-  border-color: var(--ink) !important;
-}
-
-@media (max-width: 600px) {
-  :has(>ul) > ul > li:first-child {
-    width: 100%;
-    margin-bottom: 0.35rem !important;
-  }
-}
+@import url(https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Playfair+Display:wght@400;600&display=swap);
+:root{--fd:'Playfair Display',Georgia,serif;--fb:'Lora',Georgia,serif;--bg:#12110F;--c:#181613;--i:#EFECE6;--m:#A9A398;--s:#8E887D;--h:#33302B}
+@media(prefers-color-scheme:light){:root{--bg:#F3EFE6;--c:#EAE3D5;--i:#151412;--m:#4D4941;--s:#2B2925;--h:#C7BFB0}}
+html,body,.main,.user_page{width:100%!important;min-width:100%!important;margin:0!important;background:var(--bg)!important;color:var(--i)!important;font-family:var(--fb)!important}
+.user_page *,.user_page *::before,.user_page *::after{border-radius:0!important;box-shadow:none!important;box-sizing:border-box}
+.user_page a{color:var(--i)!important}
+h1,:has(>blockquote)>hr,:has(>blockquote)>br,.user_links,.game_genre,.game_platform,.price_tag,.sale_tag,.web_flag,.gif_label,.game_author,.game_cell_tools{display:none!important}
+.user_page .columns>div{float:none!important;margin-left:auto!important;margin-right:auto!important}
+:has(>blockquote){display:grid!important;grid-template-columns:1.15fr .85fr!important;gap:0 40px;align-items:start;padding-bottom:28px;border-bottom:1px solid var(--h)}
+:has(>blockquote)>h1,:has(>blockquote)>ul>li:first-child,:has(>blockquote)>ul a,:has(>blockquote)>h3,:has(>blockquote)>blockquote h4,:has(>blockquote)>blockquote a,.game_column::before,.game_title .title{font-family:var(--fd)!important;text-transform:uppercase;font-weight:400!important;line-height:1.25;letter-spacing:.06em}
+:has(>blockquote)>h1{display:block!important;grid-column:1/-1;grid-row:1;font-size:clamp(34px,5vw,64px)!important;line-height:1.08!important;text-align:center;margin:0!important;padding:18px 8px!important;border-block:1px solid var(--s)!important;position:relative}
+:has(>blockquote)>h1::before,:has(>blockquote)>h1::after,:has(>blockquote)>ul::after{content:"";position:absolute;inset:auto 0 3px;height:1px;background:var(--h)}
+:has(>blockquote)>h1::before{inset:3px 0 auto}
+:has(>blockquote)>ul{grid-column:1/-1;grid-row:2;list-style:none!important;margin:0 0 32px!important;padding:10px 0!important;display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid var(--s)!important;position:relative}
+:has(>blockquote)>ul>li:first-child{margin-right:auto!important;font-size:.85rem;letter-spacing:.09em;padding:4px 0!important}
+:has(>blockquote)>ul>li:not(:first-child){margin:0!important;padding:0!important}
+:has(>blockquote)>ul a{display:inline-block!important;font-size:.72rem!important;line-height:1!important;letter-spacing:.1em;text-decoration:none!important;border:1px solid var(--s)!important;padding:7px 12px!important;transition:.2s}
+:has(>blockquote)>ul a:hover{background:var(--i)!important;color:var(--bg)!important;border-color:var(--i)!important}
+:has(>blockquote)>h3{grid-column:1;grid-row:3;font-size:1.15rem!important;margin:0 0 10px!important}
+:has(>blockquote)>p{grid-column:1;grid-row:4;font-family:var(--fb)!important;font-size:1.05rem!important;line-height:1.65!important;margin:0!important;max-width:52ch}
+:has(>blockquote)>blockquote{grid-column:2;grid-row:3/span 2;margin:0!important;padding:18px 22px!important;background:var(--c)!important;color:var(--m)!important;border:1px solid var(--h)!important;border-top:2px solid var(--s)!important;font-family:var(--fb)!important;font-size:.85rem!important;line-height:1.45!important}
+:has(>blockquote)>blockquote h4{font-weight:600!important;font-size:.92rem!important;letter-spacing:.08em;margin:0 0 4px!important}
+:has(>blockquote)>blockquote a{display:inline-block!important;margin-top:10px!important;font-size:1rem!important;line-height:1.35!important;letter-spacing:.03em;text-decoration:none!important;border-bottom:1px solid var(--s)!important;transition:.2s}
+:has(>blockquote)>blockquote a:hover{border-bottom-color:var(--i)!important}
+.game_column::before{content:"THE UNIFIED CATALOG";display:block;font-size:1.15rem;margin:0 0 20px;padding-bottom:10px;border-bottom:1px solid var(--h)}
+.game_grid_widget{padding-bottom:24px!important;border-bottom:1px solid var(--s)!important}
+.game_thumb{border:1px solid var(--h)!important;padding:3px!important;background:var(--bg)!important;margin-bottom:12px!important;transition:border-color .2s}
+.game_cell:hover .game_thumb{border-color:var(--s)!important}
+.game_title{margin:0 0 6px!important}
+.game_title .title{font-size:1.05rem!important;letter-spacing:.04em!important;text-decoration:none!important;border-bottom:1px solid transparent!important;transition:border-color .2s}
+.game_cell:hover .title{border-bottom-color:var(--i)!important}
+.game_text{color:var(--m)!important;font-family:var(--fb)!important;font-size:.9rem!important;line-height:1.55!important}
+@media(max-width:760px){:has(>blockquote){grid-template-columns:1fr!important;row-gap:18px}:has(>blockquote)>h3,:has(>blockquote)>p,:has(>blockquote)>blockquote{grid-column:1;grid-row:auto}}
+@media(max-width:600px){:has(>blockquote)>ul>li:first-child{width:100%;margin-bottom:6px!important}}
