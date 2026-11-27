@@ -22,7 +22,7 @@ h1,:has(>blockquote)>hr,:has(>blockquote)>br,.user_links,.game_genre,.game_platf
 :has(>blockquote)>blockquote h4{font-weight:600!important;font-size:.92rem!important;letter-spacing:.08em;margin:0 0 4px!important}
 :has(>blockquote)>blockquote a{display:inline-block!important;margin-top:10px!important;font-size:1rem!important;line-height:1.35!important;letter-spacing:.03em;text-decoration:none!important;border-bottom:1px solid var(--s)!important;transition:.2s}
 :has(>blockquote)>blockquote a:hover{border-bottom-color:var(--i)!important}
-.game_column::before{content:"THE UNIFIED CATALOG";display:block;font-size:1.15rem;margin:0 0 20px;padding-bottom:10px;border-bottom:1px solid var(--h)}
+.game_column::before{content:"THE CATALOG";display:block;font-size:1.15rem;margin:0 0 20px;padding-top:10px;padding-bottom:10px;border-bottom:1px solid var(--h)}
 .game_grid_widget{padding-bottom:24px!important;border-bottom:1px solid var(--s)!important}
 .game_thumb{border:1px solid var(--h)!important;padding:3px!important;background:var(--bg)!important;margin-bottom:12px!important;transition:border-color .2s}
 .game_cell:hover .game_thumb{border-color:var(--s)!important}
