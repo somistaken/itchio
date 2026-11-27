@@ -1,39 +1,492 @@
-@import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500&display=swap'); 
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 
-.text_header h1 {
-    font-size: 0; 
-    text-align: center;
-    background: url('URL_TO_YOUR_CREST_IMAGE.png') no-repeat center center;
-    background-size: contain;
+:root {
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Lora', Georgia, serif;
+
+  /* Default: Dark Theme */
+  --bg-page: #12110F;
+  --bg-card: #171513;
+  --bg-card-hover: #1D1B18;
+  --ink-primary: #EFECE6;
+  --ink-secondary: #A9A398;
+  --ink-muted: #787268;
+  --rule-strong: #8E887D;
+  --rule-hairline: #33302B;
+  --rule-hover: #CFC8BC;
+
+  /* Inverted theme */
+  --dispatch-bg: #E8E2D5;
+  --dispatch-ink: #141311;
+  --dispatch-muted: #4E4A42;
+  --dispatch-border: #C4BBA8;
+
+  /* Images */
+  --thumb-filter: contrast(1.02) brightness(0.95);
+  --thumb-filter-hover: contrast(1.08) brightness(1.03);
+
+  /* Layout */
+  --container-max: 1180px;
+  --grid-gap: 1.5rem;
 }
 
-.text_header h1::before {
-    content: "The";
-    font-family: "UnifrakturMaguntia", cursive;
-    font-size: 80px; 
-    color: #111;
-    margin-right: 100px; 
+@media (prefers-color-scheme: light) {
+  :root {
+    /* Light Mode */
+    --bg-page: #F3EFE6;
+    --bg-card: #EBE5D8;
+    --bg-card-hover: #E3DCCD;
+    --ink-primary: #151412;
+    --ink-secondary: #4D4941;
+    --ink-muted: #757065;
+    --rule-strong: #2B2925;
+    --rule-hairline: #C7BFB0;
+    --rule-hover: #151412;
+
+    /* Dark Mode */
+    --dispatch-bg: #181614;
+    --dispatch-ink: #EFECE6;
+    --dispatch-muted: #A9A398;
+    --dispatch-border: #38342E;
+
+    /* Images */
+    --thumb-filter: contrast(1.02) brightness(0.98);
+    --thumb-filter-hover: contrast(1.06) brightness(1.02);
+  }
 }
 
-.text_header h1::after {
-    content: "Standard";
-    font-family: "UnifrakturMaguntia", cursive;
-    font-size: 80px; 
-    color: #111;
-    margin-left: 100px; 
+/* Global Surface & Reset */
+html,
+body,
+.main,
+.user_page {
+  background-color: var(--bg-page) !important;
+  color: var(--ink-primary) !important;
+  font-family: var(--font-body) !important;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
 }
 
-.text_header::after {
-    content: "BUENOS AIRES MAY 1st 1910";
-    display: block;
-    font-family: "Cinzel", serif;
-    font-size: 14px;
-    text-align: center;
-    letter-spacing: 4px;
-    color: #111;
-    border-top: 2px solid #111;
-    border-bottom: 2px solid #111;
-    padding: 5px 0;
-    margin-top: 15px;
+/* Strip Default itch.io Chrome & Rounded Corners */
+.user_page *,
+.user_page *::before,
+.user_page *::after {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+
+/* Hide Redundant Default Banner/Header Bloat if Present */
+.user_page .header_widget,
+.user_page .user_page_header {
+  display: none !important;
+}
+
+/* Force Unified Full-Width Container */
+.user_page .user_page_wrap,
+.user_page .columns,
+.user_page .profile_column,
+.user_page .game_column {
+  display: block !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: var(--container-max) !important;
+  margin: 0 auto !important;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.user_page .profile_column {
+  padding-top: 2.5rem !important;
+  padding-bottom: 1rem !important;
+}
+
+.user_page .game_column {
+  padding-top: 1.5rem !important;
+  padding-bottom: 4.5rem !important;
+}
+
+/* Hide Default Sidebar Social/Link Clutter */
+.user_page .user_links,
+.user_page .profile_widget > .user_title {
+  display: none !important;
+}
+
+/* Grid Container inside itch.io Bio */
+.user_profile_widget .formatted {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  column-gap: 2.5rem;
+  row-gap: 0.5rem;
+  align-items: start;
+  color: var(--ink-primary) !important;
+  font-family: var(--font-body) !important;
+  max-width: 100%;
+}
+
+/* Full-Width Title with Double Top/Bottom Rules */
+.user_profile_widget .formatted > h1:first-of-type {
+  grid-column: 1 / -1;
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.1rem, 5.2vw, 4.15rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  text-align: center !important;
+  color: var(--ink-primary) !important;
+  margin: 0 !important;
+  padding: 1.15rem 0.5rem !important;
+  border-top: 1px solid var(--rule-strong) !important;
+  border-bottom: 1px solid var(--rule-strong) !important;
+  position: relative;
+}
+
+/* Inner Hairline Rules Creating Authentic Broadsheet Double-Rule */
+.user_profile_widget .formatted > h1:first-of-type::before,
+.user_profile_widget .formatted > h1:first-of-type::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--rule-hairline);
+}
+
+.user_profile_widget .formatted > h1:first-of-type::before {
+  top: 3px;
+}
+
+.user_profile_widget .formatted > h1:first-of-type::after {
+  bottom: 3px;
+}
+
+/* Sub-Bar: Tagline on Left + Bordered Social/Portfolio Pills on Right */
+.user_profile_widget .formatted > ul:first-of-type {
+  grid-column: 1 / -1;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0.65rem 0 !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--rule-strong) !important;
+  position: relative;
+}
+
+.user_profile_widget .formatted > ul:first-of-type::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 1px;
+  background-color: var(--rule-hairline);
+}
+
+.user_profile_widget .formatted > ul:first-of-type > li:first-child {
+  margin-right: auto;
+  font-family: var(--font-display) !important;
+  font-size: 0.85rem !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  color: var(--ink-primary) !important;
+  padding: 0.25rem 0;
+}
+
+.user_profile_widget .formatted > ul:first-of-type > li:not(:first-child) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.user_profile_widget .formatted > ul:first-of-type a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display) !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  color: var(--ink-primary) !important;
+  background: transparent !important;
+  border: 1px solid var(--rule-strong) !important;
+  padding: 0.35rem 0.75rem !important;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.user_profile_widget .formatted > ul:first-of-type a:hover,
+.user_profile_widget .formatted > ul:first-of-type a:focus-visible {
+  background-color: var(--ink-primary) !important;
+  color: var(--bg-page) !important;
+  border-color: var(--ink-primary) !important;
+}
+
+/* Spacer Rule Between Masthead and Manifesto/Dispatch Split */
+.user_profile_widget .formatted > hr {
+  grid-column: 1 / -1;
+  border: none !important;
+  height: 1.5rem !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+/* About */
+.user_profile_widget .formatted > h3 {
+  grid-column: 1;
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-size: 1.25rem !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--ink-primary) !important;
+  margin: 0.25rem 0 0.5rem 0 !important;
+}
+
+.user_profile_widget .formatted > p {
+  grid-column: 1;
+  font-family: var(--font-body) !important;
+  font-size: 1.125rem !important;
+  line-height: 1.6 !important;
+  color: var(--ink-primary) !important;
+  margin: 0 0 1rem 0 !important;
+  max-width: 54ch;
+}
+
+/* Right Column: High-Contrast Latest Devlog Dispatch Cutout */
+.user_profile_widget .formatted > blockquote {
+  grid-column: 2;
+  grid-row: 4 / span 3;
+  margin: 0 !important;
+  padding: 1.15rem 1.35rem !important;
+  background-color: var(--dispatch-bg) !important;
+  color: var(--dispatch-ink) !important;
+  border: 1px solid var(--dispatch-border) !important;
+}
+
+.user_profile_widget .formatted > blockquote h4 {
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
+  color: var(--dispatch-ink) !important;
+  margin: 0 0 0.2rem 0 !important;
+}
+
+.user_profile_widget .formatted > blockquote p:first-of-type {
+  font-family: var(--font-body) !important;
+  font-size: 0.82rem !important;
+  color: var(--dispatch-muted) !important;
+  margin: 0 0 0.85rem 0 !important;
+}
+
+.user_profile_widget .formatted > blockquote p:last-of-type {
+  font-family: var(--font-display) !important;
+  font-size: 1.05rem !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.03em !important;
+  text-transform: uppercase !important;
+  margin: 0 !important;
+}
+
+.user_profile_widget .formatted > blockquote a {
+  color: var(--dispatch-ink) !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid transparent;
+  transition: border-color 180ms ease;
+}
+
+.user_profile_widget .formatted > blockquote a:hover {
+  border-bottom-color: var(--dispatch-ink);
+}
+
+/* Unified Catalog Section Header */
+.user_page .game_grid_widget::before {
+  content: "THE UNIFIED CATALOG";
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  margin-bottom: 1.25rem;
+  padding-top: 0.75rem;
+}
+
+/* 4-Column Responsive Grid */
+.user_page .game_grid_widget {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: var(--grid-gap) !important;
+  width: 100% !important;
+}
+
+/* Individual Framed Museum-Plate Game Card */
+.user_page .game_cell {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0.85rem !important;
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--rule-hairline) !important;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.user_page .game_cell:hover,
+.user_page .game_cell:focus-within {
+  background-color: var(--bg-card-hover) !important;
+  border-color: var(--rule-hover) !important;
+}
+
+/* Cover Thumbnail Frame */
+.user_page .game_cell .game_thumb {
+  width: 100% !important;
+  aspect-ratio: 16 / 11;
+  overflow: hidden !important;
+  margin: 0 0 0.9rem 0 !important;
+  border: 1px solid var(--rule-hairline) !important;
+  background-color: var(--bg-page) !important;
+}
+
+.user_page .game_cell .game_thumb img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  filter: var(--thumb-filter);
+  transition: filter 260ms ease, transform 320ms ease;
+}
+
+.user_page .game_cell:hover .game_thumb img {
+  filter: var(--thumb-filter-hover);
+  transform: scale(1.018);
+}
+
+/* Card Text Block */
+.user_page .game_cell .game_cell_data {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto;
+  padding: 0 !important;
+}
+
+/* Game Title */
+.user_page .game_cell .game_title {
+  margin: 0 0 0.45rem 0 !important;
+  line-height: 1.25 !important;
+}
+
+.user_page .game_cell .game_title a.title {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-size: 1.05rem !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  color: var(--ink-primary) !important;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 220ms ease;
+}
+
+.user_page .game_cell:hover .game_title a.title {
+  background-size: 100% 1px;
+}
+
+/* Game Synopsis / Short Description */
+.user_page .game_cell .game_text {
+  display: block !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.88rem !important;
+  line-height: 1.48 !important;
+  color: var(--ink-secondary) !important;
+  margin: 0 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+}
+
+/* Hide Tags, Prices, Platform Icons, GIF Badges & Author Name */
+.user_page .game_cell .game_genre,
+.user_page .game_cell .game_platform,
+.user_page .game_cell .price_tag,
+.user_page .game_cell .sale_tag,
+.user_page .game_cell .web_flag,
+.user_page .game_cell .gif_label,
+.user_page .game_cell .game_author,
+.user_page .game_cell .game_cell_tools {
+  display: none !important;
+}
+
+/* Native itch.io Devlog Feed Styling */
+.user_page .devlog_post,
+.user_page .collection_row {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--rule-hairline) !important;
+  padding: 1.25rem !important;
+  margin-bottom: 1.5rem !important;
+  color: var(--ink-primary) !important;
+}
+
+.user_page .devlog_post h3,
+.user_page .devlog_post .post_title a {
+  font-family: var(--font-display) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  color: var(--ink-primary) !important;
+  text-decoration: none !important;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .user_page .game_grid_widget {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .user_profile_widget .formatted {
+    grid-template-columns: 1fr;
+    row-gap: 1rem;
+  }
+
+  .user_profile_widget .formatted > h3,
+  .user_profile_widget .formatted > p,
+  .user_profile_widget .formatted > blockquote {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .user_page .profile_column,
+  .user_page .game_column {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .user_profile_widget .formatted > ul:first-of-type > li:first-child {
+    width: 100%;
+    margin-bottom: 0.35rem;
+  }
+
+  .user_profile_widget .formatted > ul:first-of-type a {
+    min-height: 40px;
+    padding: 0.45rem 0.85rem !important;
+  }
+
+  .user_page .game_grid_widget {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+  }
 }
